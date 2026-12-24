@@ -118,6 +118,33 @@ textarea {
   100% { transform: translate3d(var(--drift), 110vh, 0) rotate(720deg); opacity: 0.9; }
 }
 
+/*
+ * TV dance: avatars move to the music's beat while it plays. --beat is one beat in seconds.
+ * Each move has two identical keyframe copies (-a/-b); switching data-phase restarts every
+ * animation at once, which lines the beat up with the latest "tap the rhythm" tap.
+ */
+@keyframes dance-bounce-a { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.08, 0.9); } 50% { transform: translateY(-22%) scale(0.95, 1.06); } }
+@keyframes dance-bounce-b { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.08, 0.9); } 50% { transform: translateY(-22%) scale(0.95, 1.06); } }
+@keyframes dance-sway-a { 0%, 100% { transform: rotate(-12deg) translateX(-6%); } 50% { transform: rotate(12deg) translateX(6%); } }
+@keyframes dance-sway-b { 0%, 100% { transform: rotate(-12deg) translateX(-6%); } 50% { transform: rotate(12deg) translateX(6%); } }
+@keyframes dance-pop-a { 0%, 100% { transform: scale(1) rotate(0deg); } 12% { transform: scale(1.18) rotate(-6deg); } 40% { transform: scale(1) rotate(0deg); } }
+@keyframes dance-pop-b { 0%, 100% { transform: scale(1) rotate(0deg); } 12% { transform: scale(1.18) rotate(-6deg); } 40% { transform: scale(1) rotate(0deg); } }
+
+.tv-dance .avatar-dance {
+  animation-duration: var(--beat);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-origin: 50% 100%;
+}
+/* Sway goes left and right, so one full cycle takes two beats. */
+.tv-dance .avatar-dance[data-move="1"] { animation-duration: calc(var(--beat) * 2); }
+.tv-dance[data-phase="a"] .avatar-dance[data-move="0"] { animation-name: dance-bounce-a; }
+.tv-dance[data-phase="b"] .avatar-dance[data-move="0"] { animation-name: dance-bounce-b; }
+.tv-dance[data-phase="a"] .avatar-dance[data-move="1"] { animation-name: dance-sway-a; }
+.tv-dance[data-phase="b"] .avatar-dance[data-move="1"] { animation-name: dance-sway-b; }
+.tv-dance[data-phase="a"] .avatar-dance[data-move="2"] { animation-name: dance-pop-a; }
+.tv-dance[data-phase="b"] .avatar-dance[data-move="2"] { animation-name: dance-pop-b; }
+
 @media (prefers-reduced-motion: reduce) {
   .snowflake,
   .confetti-piece {

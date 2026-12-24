@@ -22,7 +22,7 @@ export interface ClientToServerEvents {
   /** Cria uma sala exibida na TV; o primeiro jogador a entrar vira anfitrião. */
   "room:createForTv": (callback: (ack: Ack<WatchResult>) => void) => void;
   "room:leave": () => void;
-  "room:settings": (payload: RoomSettings) => void;
+  "room:settings": (payload: Partial<RoomSettings>) => void;
   "game:start": (callback: (ack: Ack<null>) => void) => void;
   "game:lobby": () => void;
   "draw:chunk": (chunk: StrokeChunk) => void;
@@ -31,6 +31,8 @@ export interface ClientToServerEvents {
   /** O desenhista desiste do desenho atual e a vez passa para o próximo. */
   "turn:skip": () => void;
   "guess:submit": (payload: { text: string }) => void;
+  /** Sets or removes (null) the sender's photo. */
+  "player:photo": (payload: { photo: string | null }) => void;
 }
 
 export interface ServerToClientEvents {
@@ -41,4 +43,8 @@ export interface ServerToClientEvents {
   "draw:sync": (strokes: Stroke[]) => void;
   "chat:message": (message: ChatMessage) => void;
   "chat:history": (messages: ChatMessage[]) => void;
+  /** Photos by player id; sent on join and whenever one changes. */
+  "room:photos": (photos: Record<string, string>) => void;
+  /** Sent only to the guesser: right letters, wrong or missing accents. */
+  "guess:accent": () => void;
 }

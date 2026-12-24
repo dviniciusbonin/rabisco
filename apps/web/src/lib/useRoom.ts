@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChatMessage, PublicRoomState, RoomSettings, SecretWord } from "@rabisco/shared";
 import { joinRoom, startGame, watchRoom, type ActionResult } from "./actions";
 import { DrawingStore } from "./drawing";
+import { setPhotos } from "./photos";
 import { clearSession, loadSession, type Session } from "./session";
 import { getSocket } from "./socket";
 
@@ -71,6 +72,7 @@ export function useRoom(code: string, role: RoomRole) {
     socket.on("draw:chunk", (chunk) => drawing.apply(chunk));
     socket.on("draw:clear", () => drawing.clear());
     socket.on("draw:sync", (strokes) => drawing.replace(strokes));
+    socket.on("room:photos", setPhotos);
 
     if (socket.connected) onConnect();
 
@@ -84,6 +86,8 @@ export function useRoom(code: string, role: RoomRole) {
       socket.off("draw:chunk");
       socket.off("draw:clear");
       socket.off("draw:sync");
+      socket.off("room:photos", setPhotos);
+      setPhotos({});
     };
   }, [code, drawing]);
 
@@ -92,9 +96,10 @@ export function useRoom(code: string, role: RoomRole) {
     clearSession(code);
   }, [code]);
 
-  const updateSettings = useCallback((settings: RoomSettings) => getSocket().emit("room:settings", settings), []);
+  const updateSettings = useCallback((settings: Partial<RoomSettings>) => getSocket().emit("room:settings", settings), []);
   const backToLobby = useCallback(() => getSocket().emit("game:lobby"), []);
   const sendGuess = useCallback((text: string) => getSocket().emit("guess:submit", { text }), []);
+  const setPhoto = useCallback((photo: string | null) => getSocket().emit("player:photo", { photo }), []);
 
   return {
     state,
@@ -106,7 +111,7 @@ export function useRoom(code: string, role: RoomRole) {
     drawing,
     myId,
     isHost: myId !== null && state?.hostId === myId,
-    actions: { leave, updateSettings, startGame, backToLobby, sendGuess },
+    actions: { leave, updateSettings, startGame, backToLobby, sendGuess, setPhoto },
   };
 }
 

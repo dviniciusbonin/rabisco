@@ -3,6 +3,7 @@
 import { Crown, Loader2, Pencil, Wifi, WifiOff } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import type { PublicPlayer } from "@rabisco/shared";
+import { usePhoto } from "@/lib/photos";
 
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
@@ -94,28 +95,48 @@ export function Logo({ size = "md" }: { size?: "sm" | "md" | "xl" }) {
   );
 }
 
+/** Each player gets a stable dance move on the TV, so the dancing is not uniform. */
+export function danceMove(playerId: string): number {
+  let sum = 0;
+  for (const char of playerId) sum += char.charCodeAt(0);
+  return sum % 3;
+}
+
 export function AvatarBubble({
   player,
   size = "md",
   className,
 }: {
-  player: Pick<PublicPlayer, "avatar" | "connected" | "nickname">;
-  size?: "sm" | "md" | "lg";
+  player: Pick<PublicPlayer, "id" | "avatar" | "connected" | "nickname">;
+  size?: "sm" | "md" | "lg" | "xl" | "2xl";
   className?: string;
 }) {
-  const sizes = { sm: "size-9 text-lg", md: "size-12 text-2xl", lg: "size-16 text-4xl" };
+  const sizes = {
+    sm: "size-9 text-lg",
+    md: "size-12 text-2xl",
+    lg: "size-16 text-4xl",
+    xl: "size-24 border-4 text-5xl",
+    "2xl": "size-32 border-4 text-6xl",
+  };
+  const photo = usePhoto(player.id);
   return (
     <span
       title={player.nickname}
+      data-move={danceMove(player.id)}
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center rounded-full border-[3px] border-ink shadow-pop-sm",
+        "avatar-dance relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-[3px] border-ink shadow-pop-sm",
         sizes[size],
         !player.connected && "opacity-40 grayscale",
         className,
       )}
       style={{ background: player.avatar.color }}
     >
-      <span aria-hidden>{player.avatar.emoji}</span>
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- data URL, nothing for next/image to optimize
+        <img src={photo} alt="" className="size-full object-cover" />
+      ) : (
+        <span aria-hidden>{player.avatar.emoji}</span>
+      )}
     </span>
   );
 }

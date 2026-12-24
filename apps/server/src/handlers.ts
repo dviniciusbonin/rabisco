@@ -3,6 +3,7 @@ import {
   createRoomSchema,
   guessSchema,
   joinRoomSchema,
+  photoSchema,
   settingsSchema,
   strokeChunkSchema,
   watchRoomSchema,
@@ -142,6 +143,11 @@ export function registerHandlers(io: RabiscoServer, manager: RoomManager, getInf
     socket.on("guess:submit", (payload) => {
       const parsed = guessSchema.safeParse(payload);
       if (parsed.success) currentRoom()?.guess(socket.id, parsed.data.text);
+    });
+
+    socket.on("player:photo", (payload) => {
+      const parsed = photoSchema.safeParse(payload);
+      if (parsed.success) currentRoom()?.setPhoto(socket.id, parsed.data.photo);
     });
 
     socket.on("disconnect", () => detach(false));

@@ -1,6 +1,7 @@
 "use client";
 
 import { Users } from "lucide-react";
+import { useCallback, useRef, useState, type CSSProperties } from "react";
 import { MAX_PLAYERS, type PublicRoomState } from "@rabisco/shared";
 import { useWakeLock } from "@/lib/device";
 import type { RoomView } from "@/lib/useRoom";
@@ -12,7 +13,8 @@ import { Scoreboard, Timer, WordHint } from "./GameHud";
 import { WaitingDots } from "./Lobby";
 import { PlayerList } from "./PlayerList";
 import { RoomCode, RoomQr } from "./RoomShare";
-import { AvatarBubble, Card, ConnectionBadge, Logo } from "./ui";
+import { TvMusic } from "./TvMusic";
+import { AvatarBubble, Card, ConnectionBadge, Logo, cn } from "./ui";
 
 function TvLobby({ state }: { state: PublicRoomState }) {
   return (
@@ -56,7 +58,7 @@ function TvTurn({ room, state }: { room: RoomView; state: PublicRoomState }) {
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex items-center justify-between gap-4 rounded-3xl border-[3px] border-ink bg-paper px-6 py-4 shadow-pop-lg">
           <div className="flex items-center gap-4">
-            {drawer && <AvatarBubble player={drawer} size="lg" />}
+            {drawer && <AvatarBubble player={drawer} size="xl" />}
             <div>
               <div className="font-display text-lg font-semibold text-ink/60">
                 Rodada {game.round} · {game.category} · 🏆 vence quem chegar a {game.winningScore}
@@ -95,11 +97,42 @@ function TvTurn({ room, state }: { room: RoomView; state: PublicRoomState }) {
   );
 }
 
+const DEFAULT_BPM = 110;
+
+/** Tap tempo: the average gap between recent taps sets the BPM; each tap also re-aligns the beat. */
+function useBeat() {
+  const [bpm, setBpm] = useState(DEFAULT_BPM);
+  const [phase, setPhase] = useState<"a" | "b">("a");
+  const taps = useRef<number[]>([]);
+
+  const tap = useCallback(() => {
+    const now = performance.now();
+    const recent = taps.current.filter((t) => now - t < 3000).slice(-5);
+    recent.push(now);
+    taps.current = recent;
+    if (recent.length >= 2) {
+      const gaps = recent.slice(1).map((t, i) => t - (recent[i] ?? t));
+      const average = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+      setBpm(Math.round(Math.min(200, Math.max(50, 60_000 / average))));
+    }
+    setPhase((p) => (p === "a" ? "b" : "a"));
+  }, []);
+
+  return { bpm, phase, tap };
+}
+
 export function TvView({ room }: { room: RoomView }) {
   const { state } = room;
+  const music = state?.settings.music ?? null;
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const beat = useBeat();
   useWakeLock(true);
   return (
-    <main className="flex min-h-dvh flex-col gap-6 p-6 2xl:p-10">
+    <main
+      className={cn("flex min-h-dvh flex-col gap-6 p-6 2xl:p-10", music && musicPlaying && "tv-dance")}
+      data-phase={beat.phase}
+      style={{ "--beat": `${60 / beat.bpm}s` } as CSSProperties}
+    >
       <header className="flex items-center justify-between">
         <Logo size="md" />
         <div className="flex items-center gap-4">
@@ -119,6 +152,15 @@ export function TvView({ room }: { room: RoomView }) {
         <GameOver state={state} room={null} large />
       ) : (
         <TvTurn room={room} state={state} />
+      )}
+      {music && (
+        <TvMusic
+          key={`${music.kind}:${music.id}`}
+          music={music}
+          bpm={beat.bpm}
+          onPlayingChange={setMusicPlaying}
+          onBeatTap={beat.tap}
+        />
       )}
     </main>
   );

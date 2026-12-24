@@ -1,6 +1,6 @@
 "use client";
 
-import { Play, Trophy, Tv, Users } from "lucide-react";
+import { Music, Play, Trophy, Tv, Users, X } from "lucide-react";
 import {
   DRAWER_POINTS,
   GUESS_POINTS,
@@ -8,12 +8,16 @@ import {
   MAX_PLAYERS,
   MIN_PLAYERS_TO_START,
   WINNING_SCORE,
+  parseYouTubeUrl,
   type DifficultySetting,
   type PublicRoomState,
+  type RoomMusic,
   type RoomSettings,
 } from "@rabisco/shared";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { usePhoto } from "@/lib/photos";
 import type { RoomView } from "@/lib/useRoom";
+import { PhotoPicker } from "./PhotoPicker";
 import { PlayerList } from "./PlayerList";
 import { RoomCode, RoomQr } from "./RoomShare";
 import { Button, Card, cn } from "./ui";
@@ -62,6 +66,7 @@ export function SettingsPanel({
           ))}
         </div>
       </div>
+      <MusicSetting music={settings.music} editable={editable} onChange={(music) => onChange({ ...settings, music })} />
       <p className="text-sm font-semibold text-ink/50">
         Acertos valem {GUESS_POINTS.join(", ")} e {GUESS_POINTS_OTHERS} pontos · quem desenha ganha {DRAWER_POINTS} · 60s por desenho
       </p>
@@ -128,6 +133,8 @@ export function Lobby({ room, state }: { room: RoomView; state: PublicRoomState 
           <PlayerList players={state.players} hostId={state.hostId} myId={room.myId} />
         </Card>
 
+        {room.myId && <MyPhotoCard room={room} />}
+
         <Card className="flex flex-col gap-4 animate-slide-up">
           <SettingsPanel settings={state.settings} editable={room.isHost} onChange={room.actions.updateSettings} />
           {room.isHost ? (
@@ -147,6 +154,91 @@ export function Lobby({ room, state }: { room: RoomView; state: PublicRoomState 
           {error && <p className="text-center font-bold text-berry">{error}</p>}
         </Card>
       </div>
+    </div>
+  );
+}
+
+function MyPhotoCard({ room }: { room: RoomView }) {
+  const photo = usePhoto(room.myId);
+  return (
+    <Card className="flex items-center gap-4 animate-slide-up">
+      <PhotoPicker photo={photo} onChange={room.actions.setPhoto} />
+      <p className="flex-1 font-display text-lg font-semibold text-ink/70">
+        {photo ? "Ficou ótima! 😄" : "Tire uma selfie! 📸"}{" "}
+        <span className="block text-sm font-bold text-ink/50">
+          Ela aparece no placar e, se você vencer, bem grande no pódio.
+        </span>
+      </p>
+    </Card>
+  );
+}
+
+function MusicSetting({
+  music,
+  editable,
+  onChange,
+}: {
+  music: RoomMusic | null;
+  editable: boolean;
+  onChange: (music: RoomMusic | null) => void;
+}) {
+  const [link, setLink] = useState("");
+  const [invalid, setInvalid] = useState(false);
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const parsed = parseYouTubeUrl(link);
+    setInvalid(parsed === null);
+    if (parsed) {
+      onChange(parsed);
+      setLink("");
+    }
+  };
+
+  if (!editable && !music) return null;
+
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="flex items-center gap-2 font-display text-lg font-semibold">
+        <Music className="size-5 text-bubblegum" strokeWidth={2.5} /> Música na TV
+      </span>
+      {music ? (
+        <div className="flex items-center gap-3 rounded-2xl border-[3px] border-ink bg-white p-2">
+          {music.kind === "video" ? (
+            // eslint-disable-next-line @next/next/no-img-element -- remote YouTube thumbnail, loaded only with internet
+            <img src={`https://i.ytimg.com/vi/${music.id}/mqdefault.jpg`} alt="" className="h-12 w-20 shrink-0 rounded-lg border-2 border-ink object-cover" />
+          ) : (
+            <span className="flex h-12 w-20 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-bubblegum/20 text-2xl">🎶</span>
+          )}
+          <span className="flex-1 font-display font-semibold leading-tight">
+            {music.kind === "video" ? "Vídeo do YouTube" : "Playlist do YouTube"}
+            <span className="block text-xs font-bold text-ink/50">Toca em loop no modo TV</span>
+          </span>
+          {editable && (
+            <button type="button" onClick={() => onChange(null)} aria-label="Remover música" className="rounded-lg p-2 text-ink/60 hover:bg-ink/5">
+              <X className="size-5" strokeWidth={2.5} />
+            </button>
+          )}
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="flex gap-2">
+          <input
+            value={link}
+            onChange={(e) => {
+              setLink(e.target.value);
+              setInvalid(false);
+            }}
+            placeholder="Cole um link do YouTube"
+            inputMode="url"
+            autoComplete="off"
+            className="min-w-0 flex-1 rounded-2xl border-[3px] border-ink bg-white px-3 py-2 font-semibold outline-none focus:ring-4 focus:ring-sun/60"
+          />
+          <Button type="submit" variant="accent" disabled={!link.trim()}>
+            Usar
+          </Button>
+        </form>
+      )}
+      {invalid && <p className="text-sm font-bold text-berry">Não reconheci esse link. Use um link de vídeo ou playlist do YouTube.</p>}
     </div>
   );
 }

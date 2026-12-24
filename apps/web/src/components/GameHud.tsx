@@ -159,6 +159,8 @@ export function ScoreStrip({ players, game, myId }: { players: PublicPlayer[]; g
 
 /** Ranking vertical (TV e telas grandes). */
 export function Scoreboard({ players, game }: { players: PublicPlayer[]; game: PublicGameState }) {
+  // TV only: big photos while they fit next to the guesses; smaller with a full room.
+  const avatarSize = players.length <= 5 ? "xl" : "lg";
   return (
     <ol className="flex flex-col gap-2">
       {rankPlayers(players).map((p) => {
@@ -175,8 +177,8 @@ export function Scoreboard({ players, game }: { players: PublicPlayer[]; game: P
             )}
           >
             <span className="w-6 text-center font-display text-xl font-bold text-ink/50">{p.rank}</span>
-            <AvatarBubble player={p} size="md" />
-            <span className="min-w-0 flex-1 truncate font-display text-xl font-semibold">
+            <AvatarBubble player={p} size={avatarSize} />
+            <span className="min-w-0 flex-1 truncate font-display text-2xl font-semibold">
               {p.nickname} {drawing && "✏️"}
             </span>
             {gained !== undefined && (

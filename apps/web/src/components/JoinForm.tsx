@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { NICKNAME_MAX_LENGTH, nicknameSchema } from "@rabisco/shared";
 import { joinRoom } from "@/lib/actions";
+import { getSocket } from "@/lib/socket";
 import type { Session } from "@/lib/session";
+import { PhotoPicker } from "./PhotoPicker";
 import { TextField } from "./TextField";
 import { Button, Card, Logo } from "./ui";
 
@@ -21,6 +23,7 @@ export function JoinForm({
   onJoined: (session: Session) => void;
 }) {
   const [nickname, setNickname] = useState("");
+  const [photo, setPhoto] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showContinue, setShowContinue] = useState(remembered !== null);
@@ -49,7 +52,10 @@ export function JoinForm({
     setBusy(true);
     const result = await joinRoom(code, parsed.data);
     setBusy(false);
-    if (result.ok) onJoined({ ...result.data, nickname: parsed.data });
+    if (result.ok) {
+      if (photo) getSocket().emit("player:photo", { photo });
+      onJoined({ ...result.data, nickname: parsed.data });
+    }
     else setError(result.message);
   };
 
@@ -73,13 +79,18 @@ export function JoinForm({
             <p className="font-display text-lg font-semibold text-ink/60">Entrando na sala</p>
             <p className="font-display text-5xl font-bold tracking-[0.25em] text-grape">{code}</p>
           </div>
-          <TextField
-            label="Seu apelido"
-            placeholder="Ex.: Vovô Zé"
-            value={nickname}
-            maxLength={NICKNAME_MAX_LENGTH}
-            onChange={(e) => setNickname(e.target.value)}
-          />
+          <div className="flex items-start gap-3">
+            <PhotoPicker photo={photo} onChange={setPhoto} />
+            <div className="min-w-0 flex-1">
+              <TextField
+                label="Seu apelido"
+                placeholder="Ex.: Vovô Zé"
+                value={nickname}
+                maxLength={NICKNAME_MAX_LENGTH}
+                onChange={(e) => setNickname(e.target.value)}
+              />
+            </div>
+          </div>
           <Button type="submit" size="lg" icon={<DoorOpen className="size-6" />} loading={busy}>
             Entrar
           </Button>

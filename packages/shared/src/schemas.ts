@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { YOUTUBE_PLAYLIST_ID, YOUTUBE_VIDEO_ID } from "./youtube";
 import {
   GUESS_MAX_LENGTH,
+  PHOTO_MAX_LENGTH,
   MAX_BRUSH_SIZE,
   MAX_POINTS_PER_CHUNK,
   MIN_BRUSH_SIZE,
@@ -35,8 +37,15 @@ export const joinRoomSchema = z.object({
 
 export const watchRoomSchema = z.object({ code: roomCodeSchema });
 
+const musicSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("video"), id: z.string().regex(YOUTUBE_VIDEO_ID) }),
+  z.object({ kind: z.literal("playlist"), id: z.string().regex(YOUTUBE_PLAYLIST_ID) }),
+]);
+
+/** Partial: only the fields sent are changed. */
 export const settingsSchema = z.object({
-  difficulty: z.enum(["misto", "facil", "medio", "dificil"]),
+  difficulty: z.enum(["misto", "facil", "medio", "dificil"]).optional(),
+  music: musicSchema.nullable().optional(),
 });
 
 const coordinate = z.number().finite().min(0).max(1);
@@ -54,4 +63,12 @@ export const guessSchema = z.object({
     .string()
     .transform((value) => value.trim())
     .pipe(z.string().min(1).max(GUESS_MAX_LENGTH)),
+});
+
+export const photoSchema = z.object({
+  photo: z
+    .string()
+    .max(PHOTO_MAX_LENGTH, "Foto grande demais")
+    .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/, "Foto inválida")
+    .nullable(),
 });

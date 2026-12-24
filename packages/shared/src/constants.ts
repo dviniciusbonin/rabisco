@@ -24,6 +24,9 @@ export const MAX_HINTS = 3;
 export const LETTERS_PER_HINT = 3;
 
 export const GUESS_MAX_LENGTH = 60;
+/** Player photos are square JPEGs of this size, resized on the phone before upload. */
+export const PHOTO_SIZE = 320;
+export const PHOTO_MAX_LENGTH = 150_000;
 export const MAX_POINTS_PER_CHUNK = 256;
 export const MAX_POINTS_PER_TURN = 60_000;
 export const BRUSH_SIZES = [0.006, 0.014, 0.028, 0.05] as const;

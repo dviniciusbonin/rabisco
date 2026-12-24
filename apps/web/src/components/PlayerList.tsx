@@ -25,15 +25,15 @@ export function PlayerList({
             large && "py-3",
           )}
         >
-          <AvatarBubble player={player} size={large ? "lg" : "md"} />
+          <AvatarBubble player={player} size={large ? "2xl" : "md"} />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <span className={cn("truncate font-display font-semibold", large ? "text-2xl" : "text-lg")}>
+              <span className={cn("truncate font-display font-semibold", large ? "text-3xl" : "text-lg")}>
                 {player.nickname}
               </span>
               {player.id === hostId && <HostCrown />}
             </div>
-            <span className={cn("text-xs font-bold", player.connected ? "text-mint" : "text-berry")}>
+            <span className={cn("font-bold", large ? "text-base" : "text-xs", player.connected ? "text-mint" : "text-berry")}>
               {player.id === myId ? "Você · " : ""}
               {player.connected ? "online" : "reconectando…"}
             </span>

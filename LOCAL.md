@@ -113,6 +113,24 @@ Players take turns drawing for 60 seconds each. Guesses score 10 / 7 / 5 / 3 by 
 drawer gets 8 if anyone guesses. The first player to reach 100 points wins; that turn ends right
 away and the podium is shown. The goal is `WINNING_SCORE` in `packages/shared/src/constants.ts`.
 
+Each player can take an optional selfie next to the nickname (or later, in the lobby). It replaces
+the emoji avatar and shows up big on the podium for the winner. Photos are resized on the phone to
+320×320 and kept only in the server's memory, like everything else. The phone's native camera is
+used because the browser camera API requires HTTPS, which the local network does not have.
+
+**Music on the TV**: in the lobby, the host can paste a YouTube video or playlist link under
+**Música na TV**. It plays in a loop in a small player in the corner of the TV screen (YouTube does
+not allow a hidden player), with pause and volume buttons. Notes:
+
+- It needs internet; the rest of the game does not. Without internet the player says so and the game goes on.
+- Some videos (often official music videos) do not allow playback outside YouTube; the player says
+  so and the host can pick another link.
+- Browsers block audio until someone interacts with the page. If the player shows **Tocar música**,
+  tap it once on the TV.
+- While the music plays, the players' photos dance on the TV. The browser cannot read the audio of
+  a YouTube player, so the dance follows a beat (110 BPM by default): tap the 🥁 button on the
+  mini player a few times in rhythm with the song and the photos follow your tempo.
+
 The drawer can reveal letters (**Dar dica**) or skip the turn (**Passar a vez**, two taps). Players
 who already guessed keep their points when the drawer skips.
 

@@ -2,11 +2,14 @@
 
 import { DoorOpen, RotateCcw, Sparkles, Tv } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { NICKNAME_MAX_LENGTH, ROOM_CODE_LENGTH, nicknameSchema, roomCodeSchema } from "@rabisco/shared";
 import { createRoom, createTvRoom, joinRoom } from "@/lib/actions";
+import { getSocket } from "@/lib/socket";
 import { clearSession, loadRememberedSession, type Session } from "@/lib/session";
+import { useBrowserValue } from "@/lib/useBrowser";
 import { InstallHint } from "@/components/InstallHint";
+import { PhotoPicker } from "@/components/PhotoPicker";
 import { TextField } from "@/components/TextField";
 import { Button, Card, Logo } from "@/components/ui";
 
@@ -14,17 +17,16 @@ type Busy = "create" | "join" | "tv" | "resume" | null;
 
 export default function HomePage() {
   const router = useRouter();
-  const [nickname, setNickname] = useState("");
+  const stored = useBrowserValue<Session | null>(() => loadRememberedSession(), null);
+  const [dismissed, setDismissed] = useState(false);
+  const remembered = dismissed ? null : stored;
+  // Untouched field (null) shows the remembered nickname.
+  const [typedNickname, setNickname] = useState<string | null>(null);
+  const nickname = typedNickname ?? stored?.nickname ?? "";
+  const [photo, setPhoto] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
-  const [remembered, setRemembered] = useState<Session | null>(null);
-
-  useEffect(() => {
-    const last = loadRememberedSession();
-    setRemembered(last);
-    if (last) setNickname((current) => current || last.nickname);
-  }, []);
 
   const handleResume = async () => {
     if (!remembered) return;
@@ -34,7 +36,7 @@ export default function HomePage() {
     if (result.ok) router.push(`/sala/${result.data.code}`);
     else {
       clearSession(remembered.code);
-      setRemembered(null);
+      setDismissed(true);
       setError(result.message);
       setBusy(null);
     }
@@ -49,13 +51,18 @@ export default function HomePage() {
     return parsed.data;
   };
 
+  const enterRoom = (roomCode: string) => {
+    if (photo) getSocket().emit("player:photo", { photo });
+    router.push(`/sala/${roomCode}`);
+  };
+
   const handleCreate = async () => {
     setError(null);
     const name = validNickname();
     if (!name) return;
     setBusy("create");
     const result = await createRoom(name);
-    if (result.ok) router.push(`/sala/${result.data.code}`);
+    if (result.ok) enterRoom(result.data.code);
     else {
       setError(result.message);
       setBusy(null);
@@ -74,7 +81,7 @@ export default function HomePage() {
     if (!name) return;
     setBusy("join");
     const result = await joinRoom(parsedCode.data, name);
-    if (result.ok) router.push(`/sala/${result.data.code}`);
+    if (result.ok) enterRoom(result.data.code);
     else {
       setError(result.message);
       setBusy(null);
@@ -116,14 +123,19 @@ export default function HomePage() {
       )}
 
       <Card className="flex w-full flex-col gap-4 animate-slide-up">
-        <TextField
-          label="Seu apelido"
-          placeholder="Ex.: Tia Bia"
-          value={nickname}
-          maxLength={NICKNAME_MAX_LENGTH}
-          autoComplete="nickname"
-          onChange={(e) => setNickname(e.target.value)}
-        />
+        <div className="flex items-start gap-3">
+          <PhotoPicker photo={photo} onChange={setPhoto} />
+          <div className="min-w-0 flex-1">
+            <TextField
+              label="Seu apelido"
+              placeholder="Ex.: Tia Bia"
+              value={nickname}
+              maxLength={NICKNAME_MAX_LENGTH}
+              autoComplete="nickname"
+              onChange={(e) => setNickname(e.target.value)}
+            />
+          </div>
+        </div>
 
         <Button
           size="lg"

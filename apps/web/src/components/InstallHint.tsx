@@ -1,9 +1,10 @@
 "use client";
 
 import { Share, Smartphone, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { isStandalone } from "@/lib/device";
-import { getInstallPrompt, subscribeInstallPrompt, type BeforeInstallPromptEvent } from "@/lib/install";
+import { getInstallPrompt, setInstallPrompt, subscribeInstallPrompt } from "@/lib/install";
+import { useBrowserValue } from "@/lib/useBrowser";
 
 type Platform = "ios" | "android" | "other";
 
@@ -16,16 +17,9 @@ function detectPlatform(): Platform {
 }
 
 export function InstallHint() {
-  const [prompt, setPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [platform, setPlatform] = useState<Platform | null>(null);
+  const platform = useBrowserValue<Platform | null>(() => (isStandalone() ? null : detectPlatform()), null);
+  const prompt = useSyncExternalStore(subscribeInstallPrompt, getInstallPrompt, () => null);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (isStandalone()) return;
-    setPlatform(detectPlatform());
-    setPrompt(getInstallPrompt());
-    return subscribeInstallPrompt(() => setPrompt(getInstallPrompt()));
-  }, []);
 
   if (platform === null) return null;
 
@@ -36,7 +30,7 @@ export function InstallHint() {
         onClick={async () => {
           await prompt.prompt();
           await prompt.userChoice;
-          setPrompt(null);
+          setInstallPrompt(null);
         }}
         className="inline-flex items-center gap-2 rounded-2xl border-2 border-white/30 bg-white/10 px-4 py-2 font-display font-semibold text-white hover:bg-white/20"
       >

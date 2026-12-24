@@ -33,7 +33,7 @@ export function createRabiscoServer(options: RabiscoServerOptions) {
   // Rede local apenas: qualquer origem da LAN pode conectar.
   const io = new Server<ClientToServerEvents, ServerToClientEvents>(httpServer, {
     cors: { origin: true },
-    maxHttpBufferSize: 100_000,
+    maxHttpBufferSize: 200_000,
   });
 
   const out: Broadcaster = {

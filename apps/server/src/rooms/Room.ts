@@ -20,7 +20,7 @@ import {
 } from "@rabisco/shared";
 import { randomId } from "../ids";
 import { maxHintsFor, pointsForGuessPosition } from "../game/scoring";
-import { isCorrectGuess, letterPositions, maskWord, normalizeText } from "../game/text";
+import { checkGuess, letterPositions, maskWord, normalizeText } from "../game/text";
 import { pickWord, type WordEntry } from "../game/words";
 
 type ServerEvent = keyof ServerToClientEvents;
@@ -57,6 +57,7 @@ interface Player {
   socketId: string | null;
   lastGuessAt: number;
   disconnectTimer: Timer | null;
+  photo: string | null;
 }
 
 interface Turn {
@@ -104,7 +105,7 @@ const MAX_CHAT_HISTORY = 50;
 export class Room {
   phase: Phase = "lobby";
   hostId: string | null = null;
-  settings: RoomSettings = { difficulty: "misto" };
+  settings: RoomSettings = { difficulty: "misto", music: null };
 
   private readonly players = new Map<string, Player>();
   private readonly socketToPlayer = new Map<string, string>();
@@ -139,6 +140,7 @@ export class Room {
       socketId,
       lastGuessAt: 0,
       disconnectTimer: null,
+      photo: null,
     };
     this.players.set(player.id, player);
     this.socketToPlayer.set(socketId, player.id);
@@ -206,13 +208,21 @@ export class Room {
     }
   }
 
+  setPhoto(socketId: string, photo: string | null): boolean {
+    const player = this.playerBySocket(socketId);
+    if (!player) return false;
+    player.photo = photo;
+    this.broadcastPhotos();
+    return true;
+  }
+
   // ---------------------------------------------------------------- lobby
 
-  updateSettings(socketId: string, settings: RoomSettings): Result<null> {
+  updateSettings(socketId: string, settings: Partial<RoomSettings>): Result<null> {
     const check = this.requireHost(socketId);
     if (!check.ok) return check;
     if (this.phase !== "lobby" && this.phase !== "gameOver") return fail("INVALID_PHASE");
-    this.settings = { ...settings };
+    this.settings = { ...this.settings, ...settings };
     this.broadcastState();
     return { ok: true, data: null };
   }
@@ -332,7 +342,7 @@ export class Room {
    * Valida um palpite. Todo o processamento é síncrono, então dois acertos
    * "simultâneos" são serializados pelo event loop e recebem posições distintas.
    */
-  guess(socketId: string, text: string): "correct" | "wrong" | "ignored" {
+  guess(socketId: string, text: string): "correct" | "accent" | "wrong" | "ignored" {
     const turn = this.game?.turn;
     const player = this.playerBySocket(socketId);
     if (this.phase !== "drawing" || !turn || !player) return "ignored";
@@ -342,7 +352,13 @@ export class Room {
     if (now - player.lastGuessAt < this.options.guessCooldownMs) return "ignored";
     player.lastGuessAt = now;
 
-    if (!isCorrectGuess(text, turn.word.word)) {
+    const result = checkGuess(text, turn.word.word);
+    // Only the guesser hears about a near miss: in the chat it would give the word away.
+    if (result === "accent") {
+      this.out.toSocket(socketId, "guess:accent");
+      return "accent";
+    }
+    if (result === "wrong") {
       this.pushChat({ id: randomId(6), kind: "guess", playerId: player.id, nickname: player.nickname, text });
       return "wrong";
     }
@@ -418,10 +434,21 @@ export class Room {
     this.out.toRoom(this.code, "room:state", this.getPublicState());
   }
 
+  private photos(): Record<string, string> {
+    const photos: Record<string, string> = {};
+    for (const p of this.players.values()) if (p.photo) photos[p.id] = p.photo;
+    return photos;
+  }
+
+  private broadcastPhotos(): void {
+    this.out.toRoom(this.code, "room:photos", this.photos());
+  }
+
   /** Estado completo para quem acabou de entrar ou reconectar. */
   private sendSnapshot(socketId: string): void {
     this.out.toSocket(socketId, "room:state", this.getPublicState());
     this.out.toSocket(socketId, "chat:history", [...this.chat]);
+    this.out.toSocket(socketId, "room:photos", this.photos());
     const turn = this.game?.turn;
     const showDrawing = turn && (this.phase === "drawing" || this.phase === "turnEnd");
     this.out.toSocket(socketId, "draw:sync", showDrawing ? turn.strokes.map((s) => ({ ...s, points: [...s.points] })) : []);
@@ -533,6 +560,7 @@ export class Room {
     if (player.disconnectTimer) clearTimeout(player.disconnectTimer);
     if (player.socketId) this.socketToPlayer.delete(player.socketId);
     this.players.delete(playerId);
+    if (player.photo) this.broadcastPhotos();
 
     if (this.hostId === playerId) {
       this.hostId = this.connectedPlayers()[0]?.id ?? [...this.players.keys()][0] ?? null;
@@ -556,12 +584,15 @@ export class Room {
   }
 
   private dropDisconnectedPlayers(): void {
+    let photoRemoved = false;
     for (const p of [...this.players.values()]) {
       if (!p.socketId) {
         if (p.disconnectTimer) clearTimeout(p.disconnectTimer);
         this.players.delete(p.id);
+        photoRemoved ||= p.photo !== null;
       }
     }
+    if (photoRemoved) this.broadcastPhotos();
   }
 
   // ---------------------------------------------------------------- utilitários

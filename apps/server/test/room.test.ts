@@ -94,6 +94,10 @@ describe("início de partida", () => {
     expect(room.updateSettings("s1", { difficulty: "dificil" }).ok).toBe(false);
     expect(state().settings.difficulty).toBe("misto");
     expect(room.updateSettings("s0", { difficulty: "facil" }).ok).toBe(true);
+    const music = { kind: "video" as const, id: "dQw4w9WgXcQ" };
+    expect(room.updateSettings("s0", { music }).ok).toBe(true);
+    // Partial updates keep the other fields.
+    expect(room.getPublicState().settings).toEqual({ difficulty: "facil", music });
     expect(state().settings.difficulty).toBe("facil");
   });
 });
@@ -207,6 +211,59 @@ describe("dicas", () => {
     expect(room.giveHint(drawerSocket())).toBe(false);
     vi.advanceTimersByTime(TEST_OPTIONS.turnEndDurationMs);
     expect(state().game?.hintsUsed).toBe(0);
+  });
+});
+
+describe("acentos nos palpites", () => {
+  it("palpite sem acento não pontua nem aparece no chat; só quem errou é avisado", () => {
+    const { room, rec, state, guesserSockets } = setup(3, {
+      words: [{ word: "Árvore de Natal", category: "Natal", difficulty: "facil" }],
+    });
+    room.startGame("s0");
+    const word = "Árvore de Natal";
+    const plain = "arvore de natal";
+    const guesser = guesserSockets()[0] ?? "";
+    const other = guesserSockets()[1] ?? "";
+
+    rec.reset();
+    expect(room.guess(guesser, plain)).toBe("accent");
+    expect(rec.receivedBy(guesser).some((e) => e.event === "guess:accent")).toBe(true);
+    expect(rec.receivedBy(other).some((e) => e.event === "guess:accent" || JSON.stringify(e.payload ?? null).includes(plain))).toBe(false);
+    expect(state().game?.guessedIds).toEqual([]);
+    vi.advanceTimersByTime(TEST_OPTIONS.guessCooldownMs);
+    expect(room.guess(guesser, word)).toBe("correct");
+  });
+});
+
+describe("fotos", () => {
+  const PHOTO = "data:image/jpeg;base64,/9j/AAAA";
+  const photosFor = (rec: ReturnType<typeof setup>["rec"], socketId: string) =>
+    rec.receivedBy(socketId).filter((e) => e.event === "room:photos").map((e) => e.payload as Record<string, string>).at(-1);
+
+  it("distribui a foto do jogador para a sala e para quem entra depois", () => {
+    const { room, rec, ids } = setup(2);
+    expect(room.setPhoto("s1", PHOTO)).toBe(true);
+    expect(photosFor(rec, "s0")).toEqual({ [ids[1] ?? ""]: PHOTO });
+
+    room.addPlayer("s9", "Novo");
+    expect(photosFor(rec, "s9")).toEqual({ [ids[1] ?? ""]: PHOTO });
+    expect(JSON.stringify(room.getPublicState())).not.toContain(PHOTO);
+  });
+
+  it("remove a foto quando o jogador apaga ou sai, e mantém ao reconectar", () => {
+    const { room, rec, ids, tokens } = setup(3);
+    room.setPhoto("s1", PHOTO);
+    room.handleDisconnect("s1");
+    room.rejoin("s1b", tokens[1] ?? "");
+    expect(photosFor(rec, "s1b")).toEqual({ [ids[1] ?? ""]: PHOTO });
+
+    room.setPhoto("s1b", null);
+    expect(photosFor(rec, "s0")).toEqual({});
+
+    room.setPhoto("s2", PHOTO);
+    room.leave("s2");
+    expect(photosFor(rec, "s0")).toEqual({});
+    expect(room.setPhoto("desconhecido", PHOTO)).toBe(false);
   });
 });
 

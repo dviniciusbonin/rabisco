@@ -12,12 +12,16 @@
     "dev": "concurrently -k -n server,web -c magenta,cyan \"npm run dev -w @rabisco/server\" \"npm run dev -w @rabisco/web\"",
     "build": "npm run build -w @rabisco/server && npm run build -w @rabisco/web",
     "start": "concurrently -k -n server,web -c magenta,cyan \"npm run start -w @rabisco/server\" \"npm run start -w @rabisco/web\"",
+    "lint": "eslint . --max-warnings=0",
     "test": "npm run test -w @rabisco/server",
     "typecheck": "npm run typecheck -w @rabisco/shared && npm run typecheck -w @rabisco/server && npm run typecheck -w @rabisco/web"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
-    "typescript": "^5.9.3"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "node": ">=20.9"

@@ -1,11 +1,12 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { JoinForm } from "@/components/JoinForm";
 import { PlayerGame } from "@/components/PlayerGame";
 import { RoomError } from "@/components/RoomError";
 import { loadRememberedSession, loadSession, type Session } from "@/lib/session";
+import { useBrowserValue } from "@/lib/useBrowser";
 import { useRoom } from "@/lib/useRoom";
 
 function ConnectedRoom({ code, session }: { code: string; session: Session }) {
@@ -17,15 +18,15 @@ function ConnectedRoom({ code, session }: { code: string; session: Session }) {
 export default function RoomPage() {
   const params = useParams<{ code: string }>();
   const code = (params.code ?? "").toUpperCase();
-  const [session, setSession] = useState<Session | null | undefined>(undefined);
-  const [remembered, setRemembered] = useState<Session | null>(null);
+  // undefined until hydrated, so the server never guesses whether a session exists.
+  const stored = useBrowserValue<{ session: Session | null; remembered: Session | null } | undefined>(
+    () => ({ session: loadSession(code), remembered: loadRememberedSession(code) }),
+    undefined,
+  );
+  const [joined, setJoined] = useState<Session | null>(null);
 
-  useEffect(() => {
-    setSession(loadSession(code));
-    setRemembered(loadRememberedSession(code));
-  }, [code]);
-
-  if (session === undefined) return null;
-  if (!session) return <JoinForm code={code} remembered={remembered} onJoined={setSession} />;
+  if (stored === undefined) return null;
+  const session = joined ?? stored.session;
+  if (!session) return <JoinForm code={code} remembered={stored.remembered} onJoined={setJoined} />;
   return <ConnectedRoom code={code} session={session} />;
 }

@@ -16,8 +16,15 @@ export interface PublicPlayer {
   connected: boolean;
 }
 
+/** YouTube video or playlist played by the TV during the game. */
+export interface RoomMusic {
+  kind: "video" | "playlist";
+  id: string;
+}
+
 export interface RoomSettings {
   difficulty: DifficultySetting;
+  music: RoomMusic | null;
 }
 
 export interface PublicGameState {
