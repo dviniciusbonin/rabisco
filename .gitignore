@@ -1,0 +1,11 @@
+node_modules
+.next
+dist
+*.tsbuildinfo
+.DS_Store
+next-env.d.ts
+
+# Criado pela extensão VS Code "Migrate Java to Azure", não faz parte do projeto
+.github/modernize/
+
+.env

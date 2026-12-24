@@ -1,0 +1,81 @@
+{
+  "category": "Esportes",
+  "words": [
+    {
+      "word": "futebol",
+      "difficulty": "facil"
+    },
+    {
+      "word": "bola",
+      "difficulty": "facil"
+    },
+    {
+      "word": "natação",
+      "difficulty": "facil"
+    },
+    {
+      "word": "corrida",
+      "difficulty": "facil"
+    },
+    {
+      "word": "medalha",
+      "difficulty": "facil"
+    },
+    {
+      "word": "vôlei",
+      "difficulty": "medio"
+    },
+    {
+      "word": "basquete",
+      "difficulty": "medio"
+    },
+    {
+      "word": "tênis",
+      "difficulty": "medio"
+    },
+    {
+      "word": "surfe",
+      "difficulty": "medio"
+    },
+    {
+      "word": "boxe",
+      "difficulty": "medio"
+    },
+    {
+      "word": "skate",
+      "difficulty": "medio"
+    },
+    {
+      "word": "patins",
+      "difficulty": "medio"
+    },
+    {
+      "word": "pingue-pongue",
+      "difficulty": "medio"
+    },
+    {
+      "word": "xadrez",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "golfe",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "boliche",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "esgrima",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "paraquedas",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "capoeira",
+      "difficulty": "dificil"
+    }
+  ]
+}

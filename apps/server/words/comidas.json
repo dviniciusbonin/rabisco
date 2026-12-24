@@ -1,0 +1,97 @@
+{
+  "category": "Comidas",
+  "words": [
+    {
+      "word": "pizza",
+      "difficulty": "facil"
+    },
+    {
+      "word": "bolo",
+      "difficulty": "facil"
+    },
+    {
+      "word": "sorvete",
+      "difficulty": "facil"
+    },
+    {
+      "word": "banana",
+      "difficulty": "facil"
+    },
+    {
+      "word": "maçã",
+      "difficulty": "facil"
+    },
+    {
+      "word": "ovo",
+      "difficulty": "facil"
+    },
+    {
+      "word": "pão",
+      "difficulty": "facil"
+    },
+    {
+      "word": "melancia",
+      "difficulty": "facil"
+    },
+    {
+      "word": "pipoca",
+      "difficulty": "facil"
+    },
+    {
+      "word": "cenoura",
+      "difficulty": "facil"
+    },
+    {
+      "word": "hambúrguer",
+      "difficulty": "medio"
+    },
+    {
+      "word": "cachorro-quente",
+      "difficulty": "medio"
+    },
+    {
+      "word": "brigadeiro",
+      "difficulty": "medio"
+    },
+    {
+      "word": "pastel",
+      "difficulty": "medio"
+    },
+    {
+      "word": "coxinha",
+      "difficulty": "medio"
+    },
+    {
+      "word": "abacaxi",
+      "difficulty": "medio"
+    },
+    {
+      "word": "sushi",
+      "difficulty": "medio"
+    },
+    {
+      "word": "espaguete",
+      "difficulty": "medio"
+    },
+    {
+      "word": "feijoada",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "pão de queijo",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "churrasco",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "milho verde",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "algodão-doce",
+      "difficulty": "dificil"
+    }
+  ]
+}

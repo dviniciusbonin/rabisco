@@ -1,0 +1,85 @@
+{
+  "category": "Profissões",
+  "words": [
+    {
+      "word": "médico",
+      "difficulty": "facil"
+    },
+    {
+      "word": "bombeiro",
+      "difficulty": "facil"
+    },
+    {
+      "word": "professor",
+      "difficulty": "facil"
+    },
+    {
+      "word": "policial",
+      "difficulty": "facil"
+    },
+    {
+      "word": "cozinheiro",
+      "difficulty": "facil"
+    },
+    {
+      "word": "pintor",
+      "difficulty": "facil"
+    },
+    {
+      "word": "dentista",
+      "difficulty": "medio"
+    },
+    {
+      "word": "astronauta",
+      "difficulty": "medio"
+    },
+    {
+      "word": "palhaço",
+      "difficulty": "medio"
+    },
+    {
+      "word": "pescador",
+      "difficulty": "medio"
+    },
+    {
+      "word": "carteiro",
+      "difficulty": "medio"
+    },
+    {
+      "word": "jardineiro",
+      "difficulty": "medio"
+    },
+    {
+      "word": "mágico",
+      "difficulty": "medio"
+    },
+    {
+      "word": "piloto",
+      "difficulty": "medio"
+    },
+    {
+      "word": "cientista",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "fotógrafo",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "encanador",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "juiz",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "veterinário",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "salva-vidas",
+      "difficulty": "dificil"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+services:
+  server:
+    container_name: rabisco-server
+    image: rabisco
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    environment:
+      # Host Wi-Fi address for the QR code: set in .env, or detected by scripts/docker-up.sh.
+      - LAN_IP=${LAN_IP:-}
+    ports:
+      - '3001:3001'
+
+  web:
+    container_name: rabisco-web
+    image: rabisco
+    depends_on:
+      - server
+    init: true
+    restart: unless-stopped
+    working_dir: /app/apps/web
+    command: ['node', '/app/node_modules/next/dist/bin/next', 'start', '-H', '0.0.0.0', '-p', '3000']
+    ports:
+      - '3000:3000'

@@ -1,0 +1,97 @@
+{
+  "category": "Objetos",
+  "words": [
+    {
+      "word": "cadeira",
+      "difficulty": "facil"
+    },
+    {
+      "word": "óculos",
+      "difficulty": "facil"
+    },
+    {
+      "word": "relógio",
+      "difficulty": "facil"
+    },
+    {
+      "word": "chave",
+      "difficulty": "facil"
+    },
+    {
+      "word": "celular",
+      "difficulty": "facil"
+    },
+    {
+      "word": "livro",
+      "difficulty": "facil"
+    },
+    {
+      "word": "copo",
+      "difficulty": "facil"
+    },
+    {
+      "word": "guarda-chuva",
+      "difficulty": "facil"
+    },
+    {
+      "word": "tesoura",
+      "difficulty": "facil"
+    },
+    {
+      "word": "lâmpada",
+      "difficulty": "facil"
+    },
+    {
+      "word": "escova de dente",
+      "difficulty": "medio"
+    },
+    {
+      "word": "controle remoto",
+      "difficulty": "medio"
+    },
+    {
+      "word": "mochila",
+      "difficulty": "medio"
+    },
+    {
+      "word": "ventilador",
+      "difficulty": "medio"
+    },
+    {
+      "word": "martelo",
+      "difficulty": "medio"
+    },
+    {
+      "word": "violão",
+      "difficulty": "medio"
+    },
+    {
+      "word": "bicicleta",
+      "difficulty": "medio"
+    },
+    {
+      "word": "travesseiro",
+      "difficulty": "medio"
+    },
+    {
+      "word": "ampulheta",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "bússola",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "microscópio",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "liquidificador",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "grampeador",
+      "difficulty": "dificil"
+    }
+  ]
+}

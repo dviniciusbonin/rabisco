@@ -1,0 +1,85 @@
+{
+  "category": "Filmes e personagens",
+  "words": [
+    {
+      "word": "fantasma",
+      "difficulty": "facil"
+    },
+    {
+      "word": "pirata",
+      "difficulty": "facil"
+    },
+    {
+      "word": "princesa",
+      "difficulty": "facil"
+    },
+    {
+      "word": "robô",
+      "difficulty": "facil"
+    },
+    {
+      "word": "bruxa",
+      "difficulty": "facil"
+    },
+    {
+      "word": "super-herói",
+      "difficulty": "facil"
+    },
+    {
+      "word": "vampiro",
+      "difficulty": "medio"
+    },
+    {
+      "word": "sereia",
+      "difficulty": "medio"
+    },
+    {
+      "word": "dinossauro",
+      "difficulty": "medio"
+    },
+    {
+      "word": "alienígena",
+      "difficulty": "medio"
+    },
+    {
+      "word": "múmia",
+      "difficulty": "medio"
+    },
+    {
+      "word": "cavaleiro",
+      "difficulty": "medio"
+    },
+    {
+      "word": "ninja",
+      "difficulty": "medio"
+    },
+    {
+      "word": "dragão",
+      "difficulty": "medio"
+    },
+    {
+      "word": "zumbi",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "Frankenstein",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "lobisomem",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "Saci",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "Cuca",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "Curupira",
+      "difficulty": "dificil"
+    }
+  ]
+}

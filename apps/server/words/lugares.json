@@ -1,0 +1,85 @@
+{
+  "category": "Lugares",
+  "words": [
+    {
+      "word": "praia",
+      "difficulty": "facil"
+    },
+    {
+      "word": "casa",
+      "difficulty": "facil"
+    },
+    {
+      "word": "escola",
+      "difficulty": "facil"
+    },
+    {
+      "word": "hospital",
+      "difficulty": "facil"
+    },
+    {
+      "word": "castelo",
+      "difficulty": "facil"
+    },
+    {
+      "word": "igreja",
+      "difficulty": "facil"
+    },
+    {
+      "word": "farol",
+      "difficulty": "medio"
+    },
+    {
+      "word": "circo",
+      "difficulty": "medio"
+    },
+    {
+      "word": "supermercado",
+      "difficulty": "medio"
+    },
+    {
+      "word": "fazenda",
+      "difficulty": "medio"
+    },
+    {
+      "word": "aeroporto",
+      "difficulty": "medio"
+    },
+    {
+      "word": "cinema",
+      "difficulty": "medio"
+    },
+    {
+      "word": "piscina",
+      "difficulty": "medio"
+    },
+    {
+      "word": "ilha",
+      "difficulty": "medio"
+    },
+    {
+      "word": "biblioteca",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "pirâmide",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "zoológico",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "estádio",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "museu",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "vulcão",
+      "difficulty": "dificil"
+    }
+  ]
+}

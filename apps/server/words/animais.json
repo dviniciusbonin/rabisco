@@ -1,0 +1,101 @@
+{
+  "category": "Animais",
+  "words": [
+    {
+      "word": "gato",
+      "difficulty": "facil"
+    },
+    {
+      "word": "cachorro",
+      "difficulty": "facil"
+    },
+    {
+      "word": "peixe",
+      "difficulty": "facil"
+    },
+    {
+      "word": "pássaro",
+      "difficulty": "facil"
+    },
+    {
+      "word": "cobra",
+      "difficulty": "facil"
+    },
+    {
+      "word": "elefante",
+      "difficulty": "facil"
+    },
+    {
+      "word": "girafa",
+      "difficulty": "facil"
+    },
+    {
+      "word": "leão",
+      "difficulty": "facil"
+    },
+    {
+      "word": "coelho",
+      "difficulty": "facil"
+    },
+    {
+      "word": "tartaruga",
+      "difficulty": "facil"
+    },
+    {
+      "word": "polvo",
+      "difficulty": "medio"
+    },
+    {
+      "word": "tubarão",
+      "difficulty": "medio"
+    },
+    {
+      "word": "pinguim",
+      "difficulty": "medio"
+    },
+    {
+      "word": "jacaré",
+      "difficulty": "medio"
+    },
+    {
+      "word": "borboleta",
+      "difficulty": "medio"
+    },
+    {
+      "word": "caracol",
+      "difficulty": "medio"
+    },
+    {
+      "word": "macaco",
+      "difficulty": "medio"
+    },
+    {
+      "word": "coruja",
+      "difficulty": "medio"
+    },
+    {
+      "word": "camaleão",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "ornitorrinco",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "bicho-preguiça",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "tamanduá",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "cavalo-marinho",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "água-viva",
+      "difficulty": "dificil"
+    }
+  ]
+}

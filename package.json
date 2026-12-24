@@ -1,0 +1,25 @@
+{
+  "name": "rabisco",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Rabisco! — jogo de desenhar e adivinhar para rede local",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c magenta,cyan \"npm run dev -w @rabisco/server\" \"npm run dev -w @rabisco/web\"",
+    "build": "npm run build -w @rabisco/server && npm run build -w @rabisco/web",
+    "start": "concurrently -k -n server,web -c magenta,cyan \"npm run start -w @rabisco/server\" \"npm run start -w @rabisco/web\"",
+    "test": "npm run test -w @rabisco/server",
+    "typecheck": "npm run typecheck -w @rabisco/shared && npm run typecheck -w @rabisco/server && npm run typecheck -w @rabisco/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

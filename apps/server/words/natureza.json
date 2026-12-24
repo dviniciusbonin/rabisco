@@ -1,0 +1,89 @@
+{
+  "category": "Natureza",
+  "words": [
+    {
+      "word": "sol",
+      "difficulty": "facil"
+    },
+    {
+      "word": "lua",
+      "difficulty": "facil"
+    },
+    {
+      "word": "nuvem",
+      "difficulty": "facil"
+    },
+    {
+      "word": "flor",
+      "difficulty": "facil"
+    },
+    {
+      "word": "árvore",
+      "difficulty": "facil"
+    },
+    {
+      "word": "chuva",
+      "difficulty": "facil"
+    },
+    {
+      "word": "montanha",
+      "difficulty": "facil"
+    },
+    {
+      "word": "arco-íris",
+      "difficulty": "facil"
+    },
+    {
+      "word": "cachoeira",
+      "difficulty": "medio"
+    },
+    {
+      "word": "cacto",
+      "difficulty": "medio"
+    },
+    {
+      "word": "raio",
+      "difficulty": "medio"
+    },
+    {
+      "word": "tornado",
+      "difficulty": "medio"
+    },
+    {
+      "word": "folha",
+      "difficulty": "medio"
+    },
+    {
+      "word": "cogumelo",
+      "difficulty": "medio"
+    },
+    {
+      "word": "onda",
+      "difficulty": "medio"
+    },
+    {
+      "word": "floresta",
+      "difficulty": "medio"
+    },
+    {
+      "word": "eclipse",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "deserto",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "geleira",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "girassol",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "caverna",
+      "difficulty": "dificil"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "category": "Natal",
+  "words": [
+    {
+      "word": "Papai Noel",
+      "difficulty": "facil"
+    },
+    {
+      "word": "árvore de Natal",
+      "difficulty": "facil"
+    },
+    {
+      "word": "presente",
+      "difficulty": "facil"
+    },
+    {
+      "word": "estrela",
+      "difficulty": "facil"
+    },
+    {
+      "word": "sino",
+      "difficulty": "facil"
+    },
+    {
+      "word": "vela",
+      "difficulty": "facil"
+    },
+    {
+      "word": "boneco de neve",
+      "difficulty": "facil"
+    },
+    {
+      "word": "rena",
+      "difficulty": "facil"
+    },
+    {
+      "word": "meia",
+      "difficulty": "facil"
+    },
+    {
+      "word": "bengala doce",
+      "difficulty": "facil"
+    },
+    {
+      "word": "guirlanda",
+      "difficulty": "medio"
+    },
+    {
+      "word": "presépio",
+      "difficulty": "medio"
+    },
+    {
+      "word": "trenó",
+      "difficulty": "medio"
+    },
+    {
+      "word": "panetone",
+      "difficulty": "medio"
+    },
+    {
+      "word": "peru",
+      "difficulty": "medio"
+    },
+    {
+      "word": "pisca-pisca",
+      "difficulty": "medio"
+    },
+    {
+      "word": "chaminé",
+      "difficulty": "medio"
+    },
+    {
+      "word": "anjo",
+      "difficulty": "medio"
+    },
+    {
+      "word": "bola de Natal",
+      "difficulty": "medio"
+    },
+    {
+      "word": "amigo secreto",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "ceia",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "duende",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "Reis Magos",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "rabanada",
+      "difficulty": "dificil"
+    },
+    {
+      "word": "pinheiro",
+      "difficulty": "dificil"
+    }
+  ]
+}

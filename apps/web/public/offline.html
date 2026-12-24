@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#150d38" />
+    <title>Rabisco! — sem conexão</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: linear-gradient(180deg, #2b1d63, #150d38);
+        font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
+        color: #1f1534;
+      }
+      .card {
+        max-width: 340px;
+        background: #fffaf0;
+        border: 3px solid #1f1534;
+        border-radius: 24px;
+        box-shadow: 0 7px 0 #1f1534;
+        padding: 24px;
+        text-align: center;
+      }
+      h1 { margin: 0 0 8px; font-size: 28px; color: #e63946; }
+      p { margin: 0 0 20px; font-size: 17px; font-weight: 600; line-height: 1.4; }
+      button {
+        min-height: 52px;
+        width: 100%;
+        border: 3px solid #1f1534;
+        border-radius: 16px;
+        background: #ffd23f;
+        box-shadow: 0 4px 0 #1f1534;
+        font-size: 18px;
+        font-weight: 800;
+        color: #1f1534;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Sem conexão 😬</h1>
+      <p>Não encontramos o computador do Rabisco!. Confira se você está no mesmo Wi-Fi e se o jogo está rodando.</p>
+      <button onclick="location.reload()">Tentar de novo</button>
+    </div>
+  </body>
+</html>

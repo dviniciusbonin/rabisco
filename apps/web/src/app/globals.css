@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka Variable", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Nunito Variable", ui-rounded, "Segoe UI", system-ui, sans-serif;
+
+  --color-ink: #1f1534;
+  --color-paper: #fffaf0;
+  --color-cream: #fff1d6;
+  --color-night: #2b1d63;
+  --color-night-deep: #150d38;
+  --color-berry: #e63946;
+  --color-tangerine: #ff8c42;
+  --color-sun: #ffd23f;
+  --color-mint: #2ec27e;
+  --color-pine: #1b7f4c;
+  --color-sky: #3a86ff;
+  --color-grape: #8338ec;
+  --color-bubblegum: #ff5da2;
+
+  --shadow-pop: 0 4px 0 0 var(--color-ink);
+  --shadow-pop-sm: 0 2px 0 0 var(--color-ink);
+  --shadow-pop-lg: 0 7px 0 0 var(--color-ink);
+
+  --animate-pop-in: pop-in 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  --animate-slide-up: slide-up 0.35s ease-out both;
+  --animate-wiggle: wiggle 1.6s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-celebrate: celebrate 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+
+  @keyframes pop-in {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes slide-up {
+    0% { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes celebrate {
+    0% { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+    60% { transform: scale(1.15) rotate(3deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  /* Remove o atraso/zoom do toque duplo. */
+  touch-action: manipulation;
+}
+
+body {
+  background-color: var(--color-night-deep);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgb(131 56 236 / 0.45), transparent 55%),
+    radial-gradient(ellipse at 90% 30%, rgb(255 93 162 / 0.25), transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgb(46 194 126 / 0.22), transparent 60%),
+    linear-gradient(180deg, var(--color-night) 0%, var(--color-night-deep) 100%);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  /* Evita o "puxar para atualizar" acidental no meio da partida. */
+  overscroll-behavior-y: none;
+  /* Segurar o dedo não seleciona texto nem abre menus no jogo. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* Área segura do iPhone (notch e cantos) quando aberto como app. */
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.snowflake {
+  position: fixed;
+  top: -10px;
+  border-radius: 9999px;
+  background: white;
+  pointer-events: none;
+  animation: snow linear infinite;
+}
+
+@keyframes snow {
+  0% { transform: translate3d(0, -10px, 0); }
+  100% { transform: translate3d(30px, 105vh, 0); }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  pointer-events: none;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--drift), 110vh, 0) rotate(720deg); opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .confetti-piece {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

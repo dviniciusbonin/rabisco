@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/dist
+**/*.tsbuildinfo
+**/next-env.d.ts
+**/.DS_Store
+**/.env
+.git
+.github
+.vscode
+.idea
+Dockerfile
+.dockerignore
+compose.yml
+*.md
