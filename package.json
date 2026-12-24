@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.77.0"
