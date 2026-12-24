@@ -17,7 +17,7 @@
     "typecheck": "npm run typecheck -w @rabisco/shared && npm run typecheck -w @rabisco/server && npm run typecheck -w @rabisco/web"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "typescript": "^5.9.3",
