@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.2.8",
-    "@fontsource-variable/nunito": "^5.2.7",
+    "@fontsource-variable/nunito": "^6.0.1",
     "@rabisco/shared": "*",
     "lucide-react": "^0.544.0",
     "next": "^16.0.0",
